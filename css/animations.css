@@ -1,0 +1,97 @@
+.element {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.fire {
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle at center, #ff4d00, transparent 70%);
+    border-radius: 50%;
+    filter: blur(10px);
+    animation: float 8s infinite ease-in-out;
+    opacity: 0.6;
+}
+
+.cube {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(45deg, rgba(76, 201, 240, 0.2), rgba(76, 201, 240, 0.4));
+    border-radius: 10px;
+    transform: rotate(45deg);
+    animation: cubeFloat 12s infinite ease-in-out;
+    opacity: 0.4;
+    box-shadow: 0 0 20px rgba(76, 201, 240, 0.2);
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    25% {
+        transform: translate(50px, -30px) scale(1.1);
+    }
+    50% {
+        transform: translate(0, -50px) scale(1);
+    }
+    75% {
+        transform: translate(-50px, -30px) scale(0.9);
+    }
+}
+
+@keyframes float2 {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    25% {
+        transform: translate(-40px, -20px) scale(0.9);
+    }
+    50% {
+        transform: translate(0, -30px) scale(1.1);
+    }
+    75% {
+        transform: translate(40px, -20px) scale(1);
+    }
+}
+
+@keyframes cubeFloat {
+    0%, 100% {
+        transform: rotate(45deg) translate(0, 0);
+    }
+    25% {
+        transform: rotate(60deg) translate(30px, -20px);
+    }
+    50% {
+        transform: rotate(45deg) translate(0, -40px);
+    }
+    75% {
+        transform: rotate(30deg) translate(-30px, -20px);
+    }
+}
+
+@keyframes cubeFloat2 {
+    0%, 100% {
+        transform: rotate(45deg) translate(0, 0);
+    }
+    25% {
+        transform: rotate(30deg) translate(-30px, -30px);
+    }
+    50% {
+        transform: rotate(45deg) translate(0, -20px);
+    }
+    75% {
+        transform: rotate(60deg) translate(30px, -30px);
+    }
+}
+
+
+.element:nth-child(3) { animation: float2 10s infinite ease-in-out; }
+.element:nth-child(4) { animation: float 12s infinite ease-in-out; }
+.element:nth-child(5) { animation: float2 9s infinite ease-in-out; }
+
+.element:nth-child(7) { animation: cubeFloat2 14s infinite ease-in-out; }
+.element:nth-child(8) { animation: cubeFloat 11s infinite ease-in-out; }
+.element:nth-child(9) { animation: cubeFloat2 13s infinite ease-in-out; }
+.element:nth-child(10) { animation: cubeFloat 15s infinite ease-in-out; }
+.element:nth-child(11) { animation: cubeFloat2 12s infinite ease-in-out; } 
