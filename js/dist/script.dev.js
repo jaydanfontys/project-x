@@ -54,7 +54,7 @@ var navigate_to_page = function navigate_to_page(pagenumber) {
   //Make sure the book doesn't go in the 6th dimension (outside of the pagenumbers available)
   if (pagenumber >= 0 && pagenumber <= amount_of_pages) {
     //Play sound of the page flipping
-    var sound_pageflip = new Audio("sounds/page_flip.mp3");
+    var sound_pageflip = new Audio("project-x/sounds/page-flip.wav");
     sound_pageflip.play(); //Actually open the pages to navigate to the selected page
 
     page_elements.forEach(function (page_element, index) {
@@ -71,8 +71,27 @@ var navigate_to_page = function navigate_to_page(pagenumber) {
       }
     }); //Set the selected page as the current page
 
-    current_open_page = pagenumber;
+    current_open_page = pagenumber; // Update active thumb indicator
+
+    thumbs.forEach(function (t) {
+      return t.classList.remove('active');
+    });
+    thumbs[pagenumber].classList.add('active');
     console.log("Navigation to page ".concat(pagenumber));
   }
 };
+
+var thumbs = document.querySelectorAll('.thumb');
+thumbs.forEach(function (thumb) {
+  thumb.addEventListener('click', function (e) {
+    e.preventDefault(); // Prevent default anchor behavior
+
+    var pageNumber = parseInt(thumb.getAttribute('data-page'));
+    thumbs.forEach(function (t) {
+      return t.classList.remove('active');
+    });
+    thumb.classList.add('active');
+    navigate_to_page(pageNumber);
+  });
+});
 //# sourceMappingURL=script.dev.js.map

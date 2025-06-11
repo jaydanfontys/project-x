@@ -30,44 +30,101 @@
     <!-- Book Container -->
     <div class="book-container">
         <div id="book">
-            <!-- Page 1 -->
-            <div class="page">
+            <!-- Cover Page -->
+            <div class="page" id="cover">
                 <div class="front" style="background-image: url('/project-x/images/cover.png')"></div>
-                <div class="back" style="background-image: url('path/to/your/image.jpg')">
-                    <h1>Back 1</h1>
+                <!--chapter 0-->
+                <div id="chapter0"  class="back" style="background-image: url('/project-x/images/chapters-split-1.png')">
+                    <h1>Chapter 0</h1>
                 </div>
             </div>
 
-            <!-- Page 2 -->
+            <!-- Chapter 0 Continued -->
             <div class="page">
-                <div class="front">
-                    <h1>Front 2</h1>
+                <div id="chapter0" class="front" style="background-image: url('images/chapters-split2.png')">
+                    <h2>Chapter 0 Continued0</h2>
                 </div>
-                <div class="back">
-                    <h1>Back 2</h1>
+                 <!-- Chapter 1 -->
+                <div class="back" style="background-image: url('images/chapters-split-1.png')" id="chapter1">
+                    <h2>Chapter 1</h2>
                 </div>
             </div>
 
-            <!-- Page 3 -->
+            <!-- Chapter 1 Continued -->
             <div class="page">
-                <div class="front">
-                    <h1>Front 3</h1>
+                <div class="front" style="background-image: url('images/chapters-split2.png')">
+                    <h2>Chapter 1 Continued</h2>
                 </div>
-                <div class="back">
-                    <h1>Back 3</h1>
+                 <!-- Chapter 2 -->
+                <div class="back" style="background-image: url('images/chapter2-cover-split1.png')">
+                    <h2>Chapter 2</h2>
                 </div>
             </div>
 
-            <!-- Page 4 -->
-            <div class="page">
-                <div class="front">
-                    <h1>Front 4</h1>
+            <!-- Chapter 2 Continued -->
+            <div class="page" id="chapter2">
+                <div class="front" style="background-image: url('images/chapter2-cover-split2.png')">
+                    <h2>Chapter 2 Continued</h2>
                 </div>
-                <div class="back" style="background-image: url('/project-x/images/end.png')">
-                    <h1>Back 1</h1>
+                 <!-- Chapter 3 -->
+                <div class="back" style="background-image: url('images/chapter3-cover-split1.png')">
+                    <h2>Chapter 3</h2>
                 </div>
+            </div>
+
+            <!-- Chapter 3 Continued-->
+            <div class="page" id="chapter3">
+                <div class="front" style="background-image: url('images/chapter3-cover-split2.png')">
+                    <h2>Chapter 3 Continued</h2>
+                </div>
+                <!-- Chapter 4 -->
+                <div class="back" style="background-image: url('images/chapter4-cover-split1.png')">
+                    <h2>Chapter 4</h2>
+                </div>
+            </div>
+
+            <!-- Chapter 4 Continued -->
+            <div class="page" id="chapter4">
+                <div class="front" style="background-image: url('images/chapter4-cover-split2.png')">
+                    <h2>Chapter 4 Continued</h2>
+                </div>
+                 <!-- Chapter 5-->
+                <div class="back" style="background-image: url('images/chapter5-cover-split1.png')">
+                    <h2>Chapter 5</h2>
+                </div>
+            </div>
+
+            <!-- Chapter 5  Continued-->
+            <div class="page" id="chapter5">
+                <div class="front" style="background-image: url('images/chapter5-cover-split2.png')">
+                    <h2>Chapter 5  Continued</h2>
+                </div>
+                <!--The end-->
+                <div class="back" style="background-image: url('images/end.png')">
+                    <h2>The End</h2>
+                </div>
+            </div>
+
+            
             </div>
         </div>
     </div>
+    <div class="nav-container">
+        <button class="nav-arrow left">&#8592;</button>
+      
+        <div class="nav-thumbnails">
+          <a href="#cover" data-page="0" class="thumb active"><img src="/project-x/images/cover.png" alt="Cover"><span>Cover</span></a>
+          <a href="#chapter0" data-page="1" class="thumb"><img src="/project-x/images/chapters.png" alt="Page 0"><span>0</span></a>
+          <a href="#chapter1" data-page="2" class="thumb"><img src="/project-x/images/chapters.png" alt="Page 1"><span>1</span></a>
+          <a href="#chapter2" data-page="3" class="thumb"><img src="/project-x/images/chapter2-cover.png" alt="Page 2"><span>2</span></a>
+          <a href="#chapter3" data-page="4" class="thumb"><img src="/project-x/images/chapter3-cover.png" alt="Page 3"><span>3</span></a>
+          <a href="#chapter4" data-page="5" class="thumb"><img src="/project-x/images/chapter4-cover.png" alt="Page 4"><span>4</span></a>
+          <a href="#chapter5" data-page="6" class="thumb"><img src="/project-x/images/chapter5-cover.png" alt="Page 5"><span>5</span></a>
+          <a href="#end" data-page="7" class="thumb"><img src="/project-x/images/end.png" alt="End"><span>End</span></a>
+        </div>
+      
+        <button class="nav-arrow right">&#8594;</button>
+      </div>
+      
 </body>
 </html>

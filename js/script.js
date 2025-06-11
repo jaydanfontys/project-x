@@ -60,12 +60,12 @@ const navigate_to_page=(pagenumber)=>{
     //Make sure the book doesn't go in the 6th dimension (outside of the pagenumbers available)
     if((pagenumber>=0)&&(pagenumber<=amount_of_pages)){
          //Play sound of the page flipping
-         const sound_pageflip=new Audio("sounds/page_flip.mp3")
+         const sound_pageflip=new Audio("project-x/sounds/page-flip.wav")
          sound_pageflip.play()
         //Actually open the pages to navigate to the selected page
         page_elements.forEach((page_element,index)=>{
             if((index+1)<=pagenumber){
-                page_element.classList.add("turned")
+                page_element.classList.add("turned")                                                          
                 setTimeout(()=>{
                     page_element.style.zIndex=index //Make sure the z-index is correct for the side it is on
                 },250)                
@@ -78,8 +78,20 @@ const navigate_to_page=(pagenumber)=>{
         })
         //Set the selected page as the current page
         current_open_page=pagenumber
+        // Update active thumb indicator
+        thumbs.forEach(t => t.classList.remove('active'));
+        thumbs[pagenumber].classList.add('active');
         console.log(`Navigation to page ${pagenumber}`)
-
-
     }
 }
+
+const thumbs = document.querySelectorAll('.thumb');
+thumbs.forEach((thumb) => {
+  thumb.addEventListener('click', (e) => {
+    e.preventDefault(); // Prevent default anchor behavior
+    const pageNumber = parseInt(thumb.getAttribute('data-page'));
+    thumbs.forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+    navigate_to_page(pageNumber);
+  });
+});
