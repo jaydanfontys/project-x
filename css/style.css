@@ -18,6 +18,8 @@
     position: relative;
     overflow: hidden;
     gap: 2rem;
+    font-family: "Times New Roman", Times, serif;
+    font-weight: 500;
 }
 
 body::before {
@@ -139,3 +141,38 @@ body::before {
     border-color: #2baebc;
 }
   
+
+.title-textbox{
+    width: 60%;
+    position: relative;
+    left: 10%;
+    top: 10%;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.title-textbox h3{
+    font-size: 24px;
+    margin-bottom: 4%;
+    font-weight: 600;
+    font-family: "Times New Roman", Times, serif;
+}
+
+.title-textbox h2{
+    font-size: 40px;
+    position: relative;
+    left: 4%;
+    font-weight: 700;
+    font-family: "Times New Roman", Times, serif;
+}
+
+.story-textbox{
+    width: 60%;
+    position: relative;
+    left: 35%;
+    top: 40%;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 22px;
+}
