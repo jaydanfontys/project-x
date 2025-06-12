@@ -86,8 +86,7 @@ const navigate_to_page=(pagenumber)=>{
 }
 
 const thumbs = document.querySelectorAll('.thumb');
-thumbs.forEach((thumb) => {
-  thumb.addEventListener('click', (e) => {
+thumbs.forEach((thumb) => {  thumb.addEventListener('click', (e) => {
     e.preventDefault(); // Prevent default anchor behavior
     const pageNumber = parseInt(thumb.getAttribute('data-page'));
     thumbs.forEach(t => t.classList.remove('active'));
@@ -95,3 +94,4 @@ thumbs.forEach((thumb) => {
     navigate_to_page(pageNumber);
   });
 });
+
