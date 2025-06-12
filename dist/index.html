@@ -27,11 +27,16 @@
         <div class="element cube" style="top: 35%; left: 85%; transform: scale(0.7);"></div>
     </div>
 
+    <div class="welcome-container">
+        <h1 class="welcome-title">Welcome to Echoes of Aetheris</h1>
+        <p class="nav-hint">Use ← → arrow keys to navigate through the story</p>
+    </div>
+
     <!-- Book Container -->
     <div class="book-container">
         <div id="book">
             <!-- Cover Page -->
-            <div class="page" id="cover">
+            <div class="page" id="cover"  data-page="1">
                 <div class="front" style="background-image: url('/project-x/images/cover.png')"></div>
                 <div class="back" style="background-image: url('/project-x/images/chapters-split-1.png')">
                     <article class="title-textbox">
@@ -41,7 +46,7 @@
             </div>
 
             <!-- Chapter 0 -->
-            <div class="page" id="chapter0">
+            <div class="page" id="chapter0" data-page="2" >
                 <div class="front" style="background-image: url('images/chapters-split2.png')">
                     <ol class="chapter-list">
                         <li><a href="#chapter1" class="chapter-link">Chapter 1: The Spark Beneath the Ashes</a></li>
@@ -60,7 +65,7 @@
             </div>
 
             <!-- Chapter 1 -->
-            <div class="page" id="chapter1">
+            <div class="page" id="chapter1" data-page="3">
                 <div class="front" style="background-image: url('images/chapters-split2.png')">
                     <article class="story-textbox">
                         <p>Aeris wandered through the ruins, unaware that the ember glowing in her palm was more than a trick of heat—it was
@@ -78,7 +83,7 @@
             </div>
 
             <!-- Chapter 2 -->
-            <div class="page" id="chapter2">
+            <div class="page" id="chapter2" data-page="4">
                 <div class="front" style="background-image: url('images/chapter2-cover-split2.png')">
                     <article class="story-textbox">
                         <p>Kael stood before the monolith, its surface etched with forgotten runes that hummed like a lullaby.
@@ -96,7 +101,7 @@
             </div>
 
             <!-- Chapter 3 -->
-            <div class="page" id="chapter3">
+            <div class="page" id="chapter3"data-page="5">
                 <div class="front" style="background-image: url('images/chapter3-cover-split2.png')">
                     <article class="story-textbox">
                         <p>When Lira screamed, lightning answered. Her grief summoned thunderclouds that wept across the sky, 
@@ -114,7 +119,7 @@
             </div>
 
             <!-- Chapter 4 -->
-            <div class="page" id="chapter4">
+            <div class="page" id="chapter4" data-page="6">
                 <div class="front" style="background-image: url('images/chapter4-cover-split2.png')">
                     <article class="story-textbox">
                         <p>In the city of glass and memory, Niko faced himself—literally. The mirror revealed not reflection but
@@ -132,7 +137,7 @@
             </div>
 
             <!-- Chapter 5 -->
-            <div class="page" id="chapter5">
+            <div class="page" id="chapter5" data-page="7">
                 <div class="front" style="background-image: url('images/chapter5-cover-split2.png')">
                     <article class="story-textbox">
                         <p>Together, they stood beneath the celestial gate, their powers intertwined like constellations in motion. 
@@ -141,7 +146,7 @@
                         </p>
                     </article>
                 </div>
-                <div class="back" style="background-image: url('images/end.png')" id="end">
+                <div class="back" style="background-image: url('images/end.png')" id="end" data-page="8">
                 </div>
             </div>
 
@@ -153,14 +158,14 @@
         <button class="nav-arrow left">&#8592;</button>
       
         <div class="nav-thumbnails">
-          <a href="#cover" data-page="0" class="thumb active"><img src="/project-x/images/cover.png" alt="Cover"><span>Cover</span></a>
-          <a href="#chapter0" data-page="1" class="thumb"><img src="/project-x/images/chapters.png" alt="Page 0"><span>0</span></a>
-          <a href="#chapter1" data-page="2" class="thumb"><img src="/project-x/images/chapters.png" alt="Page 1"><span>1</span></a>
-          <a href="#chapter2" data-page="3" class="thumb"><img src="/project-x/images/chapter2-cover.png" alt="Page 2"><span>2</span></a>
-          <a href="#chapter3" data-page="4" class="thumb"><img src="/project-x/images/chapter3-cover.png" alt="Page 3"><span>3</span></a>
-          <a href="#chapter4" data-page="5" class="thumb"><img src="/project-x/images/chapter4-cover.png" alt="Page 4"><span>4</span></a>
-          <a href="#chapter5" data-page="6" class="thumb"><img src="/project-x/images/chapter5-cover.png" alt="Page 5"><span>5</span></a>
-          <a href="#end" data-page="7" class="thumb"><img src="/project-x/images/end.png" alt="End"><span>End</span></a>
+          <a href="#cover" data-page="cover" class="thumb active"><img src="/project-x/images/cover.png" alt="Cover"><span>Cover</span></a>
+          <a href="#chapter0" data-page="0" class="thumb"><img src="/project-x/images/chapters.png" alt="Page 0"><span>0</span></a>
+          <a href="#chapter1" data-page="1" class="thumb"><img src="/project-x/images/chapters.png" alt="Page 1"><span>1</span></a>
+          <a href="#chapter2" data-page="2" class="thumb"><img src="/project-x/images/chapter2-cover.png" alt="Page 2"><span>2</span></a>
+          <a href="#chapter3" data-page="3" class="thumb"><img src="/project-x/images/chapter3-cover.png" alt="Page 3"><span>3</span></a>
+          <a href="#chapter4" data-page="4" class="thumb"><img src="/project-x/images/chapter4-cover.png" alt="Page 4"><span>4</span></a>
+          <a href="#chapter5" data-page="5" class="thumb"><img src="/project-x/images/chapter5-cover.png" alt="Page 5"><span>5</span></a>
+          <a href="#end" data-page="end" class="thumb"><img src="/project-x/images/end.png" alt="End"><span>End</span></a>
         </div>
       
         <button class="nav-arrow right">&#8594;</button>
