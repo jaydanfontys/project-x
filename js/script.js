@@ -56,42 +56,106 @@ document.body.addEventListener("keyup",(key_event)=>{
 // }
 
 //New way of defining a function
-const navigate_to_page=(pagenumber)=>{
-    //Make sure the book doesn't go in the 6th dimension (outside of the pagenumbers available)
-    if((pagenumber>=0)&&(pagenumber<=amount_of_pages)){
-         //Play sound of the page flipping
-         const sound_pageflip=new Audio("project-x/sounds/page-flip.wav")
-         sound_pageflip.play()
-        //Actually open the pages to navigate to the selected page
-        page_elements.forEach((page_element,index)=>{
-            if((index+1)<=pagenumber){
-                page_element.classList.add("turned")                                                          
-                setTimeout(()=>{
-                    page_element.style.zIndex=index //Make sure the z-index is correct for the side it is on
-                },250)                
+const navigate_to_page = (pagenumber) => {
+    if ((pagenumber >= 0) && (pagenumber <= amount_of_pages)) {
+        // Play sound of the page flipping
+        const sound_pageflip = new Audio("./sounds/page-flip.mp3");
+        sound_pageflip.volume = 1; // Set volume to 50%
+        
+        // Add debugging and error handling for sound playback
+        console.log("Attempting to play sound...");
+        sound_pageflip.addEventListener('canplaythrough', () => {
+            console.log("Sound is ready to play");
+        });
+        
+        sound_pageflip.addEventListener('error', (e) => {
+            console.error("Error loading sound:", e);
+        });
+        
+        // Try to play the sound
+        const playPromise = sound_pageflip.play();
+        
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+                console.log("Sound started playing successfully");
+                // Stop the sound after the page transition completes (400ms)
+                setTimeout(() => {
+                    sound_pageflip.pause();
+                    sound_pageflip.currentTime = 1;
+                }, 400);
+            }).catch(error => {
+                console.error("Sound playback failed:", error);
+            });
+        }
+        
+        // Actually open the pages to navigate to the selected page
+        page_elements.forEach((page_element, index) => {
+            const pageNum = parseInt(page_element.getAttribute('data-page'));
+            if (pageNum < pagenumber) {
+                page_element.classList.add("turned");
+                setTimeout(() => {
+                    page_element.style.zIndex = index;
+                }, 250);
             } else {
-                page_element.classList.remove("turned")
-                setTimeout(()=>{
-                    page_element.style.zIndex=amount_of_pages-index //Make sure the z-index is correct for the side it is on
-                },250)
+                page_element.classList.remove("turned");
+                setTimeout(() => {
+                    page_element.style.zIndex = amount_of_pages - index;
+                }, 250);
             }
-        })
-        //Set the selected page as the current page
-        current_open_page=pagenumber
+        });
+        
+        // Set the selected page as the current page
+        current_open_page = pagenumber;
+        
         // Update active thumb indicator
-        thumbs.forEach(t => t.classList.remove('active'));
-        thumbs[pagenumber].classList.add('active');
-        console.log(`Navigation to page ${pagenumber}`)
+        const thumbs = document.querySelectorAll('.thumb');
+        thumbs.forEach(thumb => {
+            const thumbPage = parseInt(thumb.getAttribute('data-page'));
+            if (thumbPage === pagenumber) {
+                thumb.classList.add('active');
+            } else {
+                thumb.classList.remove('active');
+            }
+        });
+        
+        // Add or remove first-page class based on current page
+        const bookContainer = document.querySelector('.book-container');
+        if (pagenumber === 0) {  // Only add floating effect on cover page
+            bookContainer.classList.add('first-page');
+        } else {
+            bookContainer.classList.remove('first-page');
+        }
+        
+        console.log(`Navigation to page ${pagenumber}`);
     }
-}
+};
 
+// Map of page IDs to their page numbers
+const pageMap = {
+    'cover': 0,
+    'chapter0': 1,
+    'chapter1': 2,
+    'chapter2': 3,
+    'chapter3': 4,
+    'chapter4': 5,
+    'chapter5': 6,
+    'end': 7
+};
+
+// Add click handlers for navigation arrows
+document.querySelector('.nav-arrow.left').addEventListener('click', () => {
+    navigate_to_page(current_open_page - 1);
+});
+
+document.querySelector('.nav-arrow.right').addEventListener('click', () => {
+    navigate_to_page(current_open_page + 1);
+});
+
+// Remove the click event listeners from thumbnails
 const thumbs = document.querySelectorAll('.thumb');
-thumbs.forEach((thumb) => {  thumb.addEventListener('click', (e) => {
-    e.preventDefault(); // Prevent default anchor behavior
-    const pageNumber = parseInt(thumb.getAttribute('data-page'));
-    thumbs.forEach(t => t.classList.remove('active'));
-    thumb.classList.add('active');
-    navigate_to_page(pageNumber);
-  });
+thumbs.forEach(thumb => {
+    // Remove any existing click listeners
+    const newThumb = thumb.cloneNode(true);
+    thumb.parentNode.replaceChild(newThumb, thumb);
 });
 

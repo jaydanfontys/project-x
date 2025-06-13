@@ -70,16 +70,6 @@ body::after {
     z-index: 1;
     margin: 0 auto;
     transform-origin: center center;
-    animation: floatBook 4s ease-in-out infinite;
-}
-
-@keyframes floatBook {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-15px);
-    }
 }
 
 .page {
@@ -171,8 +161,9 @@ body::after {
     flex-direction: column;
     align-items: center;
     position: relative;
-    cursor: pointer;
-    animation: floatThumb 3s ease-in-out infinite;
+    cursor: default;
+    gap: 5px;
+    pointer-events: none;
 }
   
 .thumb img {
@@ -181,42 +172,36 @@ body::after {
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid transparent;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.thumb span {
+    display: block;
+    color: #4cc9f0;
+    font-size: 0.8rem;
+    text-align: center;
+    margin-top: 5px;
+    text-shadow: 0 0 5px rgba(76, 201, 240, 0.5);
+}
+
+.thumb.active span {
+    color: #2baebc;
+    font-weight: bold;
 }
   
 .thumb.active img {
     border-color: #2baebc;
 }
   
-.thumb:hover img {
-    transform: scale(1.2);
-    box-shadow: 0 0 15px rgba(43, 174, 188, 0.3);
+.thumb:hover img,
+.thumb:hover span {
+    transform: none;
+    box-shadow: none;
+    color: #4cc9f0;
+    text-shadow: none;
 }
 
+/* Remove the old ::before pseudo-element that was showing the page number */
 .thumb::before {
-    content: attr(data-page);
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 1.2rem;
-    font-weight: bold;
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
-    z-index: 1;
-    text-align: center;
-    width: 100%;
-}
-
-.thumb:hover::before {
-    color: rgba(255, 255, 255, 1);
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
-}
-
-/* Remove any existing styles for numbers under thumbnails */
-.thumb span,
-.thumb p,
-.thumb div {
     display: none;
 }
 
@@ -467,7 +452,17 @@ body::after {
 }
 
 .book-container {
+    transition: transform 2.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    /* Rely on parent body's flexbox for centering */
+    transform: translateX(0);
+}
+
+.book-container.first-page {
     animation: floatBook 4s ease-in-out infinite;
+}
+
+.book-container:not(.first-page) {
+    transform: translateX(200px); /* Move to the right when not on the cover page */
 }
 
 @keyframes floatBook {
