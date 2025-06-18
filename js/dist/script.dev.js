@@ -9,20 +9,6 @@ var amount_of_pages = page_elements.length; // console.log(page_elements,current
 
 page_elements.forEach(function (page_element, index) {
   page_element.style.zIndex = amount_of_pages - index;
-}); //Clicking on the website, makes the pages move. Left side is previous, right side is next
-
-document.body.addEventListener("click", function (click_event) {
-  //center of the page
-  var center_page = window.innerWidth / 2;
-  var clicked_x_position = click_event.clientX; //Check position left or side side of center screen
-
-  if (clicked_x_position <= center_page) {
-    //Clicked on the left side, so previous
-    navigate_to_page(current_open_page - 1);
-  } else {
-    //Clicked on the right side, so next
-    navigate_to_page(current_open_page + 1);
-  }
 }); //Navigating by using the arrows and numbers on your keyboard
 
 document.body.addEventListener("keyup", function (key_event) {

@@ -11,22 +11,6 @@ page_elements.forEach((page_element,index)=>{
     page_element.style.zIndex=amount_of_pages-index
 })
 
-
-//Clicking on the website, makes the pages move. Left side is previous, right side is next
-document.body.addEventListener("click",(click_event)=>{
-    //center of the page
-    const center_page=window.innerWidth/2
-    const clicked_x_position=click_event.clientX
-    //Check position left or side side of center screen
-    if(clicked_x_position<=center_page){
-        //Clicked on the left side, so previous
-        navigate_to_page(current_open_page-1)
-    } else {
-        //Clicked on the right side, so next
-        navigate_to_page(current_open_page+1)
-    }
-})
-
 //Navigating by using the arrows and numbers on your keyboard
 document.body.addEventListener("keyup",(key_event)=>{
     const pressed_key=key_event.key
@@ -42,13 +26,9 @@ document.body.addEventListener("keyup",(key_event)=>{
         case pressed_key=="ArrowRight":
             navigate_to_page(current_open_page+1)
             break;
-
     }
     console.log(pressed_key)
 })
-
-
-
 
 // //Old way of defining a function
 // function navigate_to_page(pagenumber){
